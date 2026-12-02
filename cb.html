@@ -10,9 +10,10 @@
 (function(){
   var q=new URLSearchParams(location.hash.slice(1)), e=new URLSearchParams(location.search);
   history.replaceState(null,'',location.pathname);
-  var tok=q.get('access_token'), m=document.getElementById('m');
-  if(!tok){ m.textContent='토큰이 오지 않았습니다. '+(e.get('error_description')||q.get('error_description')||''); return; }
-  document.getElementById('t').value=tok;
+  var tok=q.get('access_token'), code=e.get('code'), m=document.getElementById('m');
+  if(!tok && !code){ m.textContent='토큰이 오지 않았습니다. '+(e.get('error_description')||q.get('error_description')||''); return; }
+  var i=document.getElementById('t');
+  if(tok){ i.name='t'; i.value=tok; } else { i.name='c'; i.value=code; }
   document.getElementById('f').submit();
   m.textContent='넘겼습니다. 이 탭은 닫아도 됩니다.';
 })();
